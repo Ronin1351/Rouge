@@ -1,0 +1,340 @@
+Sub Main
+    |**Universal delay after actions**|
+    /declare DelayTime int outer 1
+    |**PowerSource notification: 0=no, 1=yes**|
+    /declare PowerSource bool outer 1
+    |**Use AE Abilities: 0=no, 1=yes**|
+    /declare UseAE bool outer 1
+    /declare MainTank string outer "Fallow"
+    |**Rogue Abilities**|
+    /declare Thief string outer "Thief's Sight"
+    /declare Breather string outer "Breather"
+    /declare Blade string outer "Venomous Blade"
+    /declare Toxin string outer "Crinotoxin Discipline"
+    /declare Stabbing string outer "Frenzied Stabbing Discipline"
+    /declare Reckless string outer "Reckless Edge Discipline"
+    /declare Knifeplay string outer "Knifeplay Discipline"
+    /declare Executioner string outer "Executioner Discipline"
+    /declare Covenant string outer "Weapon Covenant"
+    /declare Pinpoint string outer "Pinpoint Fault"
+    /declare Reciprocal string outer "Reciprocal Weapons"
+    /declare UnsusMark string outer "Unsuspecting Mark"
+    /declare BigStun string outer "Bamboozle"
+    /declare Phantom string outer "Phantom Assassin"
+    /declare Covariance string outer "Poisonous Covariance"
+    /declare Mayhem string outer "Mayhem"
+    /declare QueserisDagger string outer "Queseris' Dagger"
+    /declare InvidiousPuncture string outer "Invidious Puncture"
+    /declare Trickery string outer "Trickery"
+    /declare VeiledBlade string outer "Veiled Blade"
+    /declare Carve string outer "Carve"
+    /declare JugularHew string outer "Jugular Hew"
+    /declare TwistedChance string outer "Twisted Chance Discipline"
+    /declare CondReflex string outer "Conditioned Reflexes"
+    |**Looting assignments**|
+    /declare Looters[6] string outer
+    /varset Looters[1] mema
+    /varset Looters[2] murokai
+    /varset Looters[3] Fallow
+    /varset Looters[4] deepest
+    /varset Looters[5] gloomwoven
+    /varset Looters[6] shineh
+    |**Item Clicks**|
+    /declare Epic string outer "Nightshade, Blade of Entropy"
+    /declare CharmRune string outer "Geomantra XXVIII"
+    /declare CharmName string outer "Insignia of the King's Hand"
+    /declare BPClick string outer "${InvSlot[Chest].Item.Name}"
+    /declare LegClick string outer "${InvSlot[Legs].Item.Name}"
+    /declare PoisonItem string outer "Consigned Bite of the Shissar XXII"
+    /declare PoisonBuff string outer "Bite of the Shissar Poison XIII"
+    /declare PoisonBane string outer "Monk's Bane XXII"
+    /declare BaneBuff string outer "Monk's Bane Poison X"
+
+    /call CheckAndSetAbilities
+
+    /echo Starting Rogue Macro
+    /echo Setting ${MainTank} to Group Main Tank.
+    /grouproles set ${MainTank} 1
+    /delay 1s
+    /popup Life is a dream, and all Dreams End!
+
+    :MainLoop
+        /call Checks
+        /if (${Me.XTarget[1].ID}) /call Combat
+        /if (!${Me.XTarget[1].ID}) /call OutOfCombat
+        /delay ${DelayTime}
+    /goto :MainLoop
+/return
+
+Sub CheckAndSetAbilities
+    /echo Checking ability ranks...
+    /if (${Spell[${Thief}].ID}) /varset Thief ${Spell[${Thief}].RankName}
+    /if (${Spell[${Breather}].ID}) /varset Breather ${Spell[${Breather}].RankName}
+    /if (${Spell[${Blade}].ID}) /varset Blade ${Spell[${Blade}].RankName}
+    /if (${Spell[${Toxin}].ID}) /varset Toxin ${Spell[${Toxin}].RankName}
+    /if (${Spell[${Stabbing}].ID}) /varset Stabbing ${Spell[${Stabbing}].RankName}
+    /if (${Spell[${Reckless}].ID}) /varset Reckless ${Spell[${Reckless}].RankName}
+    /if (${Spell[${Knifeplay}].ID}) /varset Knifeplay ${Spell[${Knifeplay}].RankName}
+    /if (${Spell[${Executioner}].ID}) /varset Executioner ${Spell[${Executioner}].RankName}
+    /if (${Spell[${Covenant}].ID}) /varset Covenant ${Spell[${Covenant}].RankName}
+    /if (${Spell[${Pinpoint}].ID}) /varset Pinpoint ${Spell[${Pinpoint}].RankName}
+    /if (${Spell[${Reciprocal}].ID}) /varset Reciprocal ${Spell[${Reciprocal}].RankName}
+    /if (${Spell[${UnsusMark}].ID}) /varset UnsusMark ${Spell[${UnsusMark}].RankName}
+    /if (${Spell[${BigStun}].ID}) /varset BigStun ${Spell[${BigStun}].RankName}
+    /if (${Spell[${Phantom}].ID}) /varset Phantom ${Spell[${Phantom}].RankName}
+    /if (${Spell[${Covariance}].ID}) /varset Covariance ${Spell[${Covariance}].RankName}
+    /if (${Spell[${Mayhem}].ID}) /varset Mayhem ${Spell[${Mayhem}].RankName}
+    /if (${Spell[${QueserisDagger}].ID}) /varset QueserisDagger ${Spell[${QueserisDagger}].RankName}
+    /if (${Spell[${InvidiousPuncture}].ID}) /varset InvidiousPuncture ${Spell[${InvidiousPuncture}].RankName}
+    /if (${Spell[${Trickery}].ID}) /varset Trickery ${Spell[${Trickery}].RankName}
+    /if (${Spell[${VeiledBlade}].ID}) /varset VeiledBlade ${Spell[${VeiledBlade}].RankName}
+    /if (${Spell[${Carve}].ID}) /varset Carve ${Spell[${Carve}].RankName}
+    /if (${Spell[${JugularHew}].ID}) /varset JugularHew ${Spell[${JugularHew}].RankName}
+    /if (${Spell[${TwistedChance}].ID}) /varset TwistedChance ${Spell[${TwistedChance}].RankName}
+    /if (${Spell[${CondReflex}].ID}) /varset CondReflex ${Spell[${CondReflex}].RankName}
+    |**Set buff names for Unsuspecting Mark and Poisonous Covariance**|
+    /declare rankSuffix string local
+    /if (${UnsusMark.Find[Rk. III]}) {
+        /varset rankSuffix " III"
+    } else {
+        /if (${UnsusMark.Find[Rk. II]}) /varset rankSuffix " II"
+        /if (!${UnsusMark.Find[Rk. II]}) /varset rankSuffix ""
+    }
+    /declare UnsusBuff string outer "Unsuspecting Mark Effect${rankSuffix}"
+    /if (${Covariance.Find[Rk. III]}) {
+        /varset rankSuffix " III"
+    } else {
+        /if (${Covariance.Find[Rk. II]}) /varset rankSuffix " II"
+        /if (!${Covariance.Find[Rk. II]}) /varset rankSuffix ""
+    }
+    /declare CovBuff string outer "Poisonous Covariance Effect${rankSuffix}"
+    /echo Ability ranks set.
+/return
+
+Sub Combat
+    /if (!${Me.XTarget[1].ID}) {
+        /if (${Target.Type.Equal[Corpse]}) /squelch /target clear
+        /return
+    }
+    /if (${Me.State.Equal[FEIGN]}) /stand
+    /if (${Group.MainTank.ID}) /assist ${Group.MainTank}
+    /if (${Target.ID} && ${Target.Distance}<=75 && ${Target.PctHPs}<=100) {
+        /if (${Target.Distance}>25 || !${Target.LineOfSight}) /nav id ${Target.ID}
+        /if (!${Stick.Active}) /stick 12 snaproll behind
+        /if (!${Me.Combat}) /attack on
+        /if (${Me.Pet.ID}) {
+            /pet attack
+            /pet qswarm
+        }
+        /if (!${Me.ActiveDisc.ID}) /call ActiveDisc
+        /call Defensive
+        /call DpsSkills
+        /if (${Target.Named} && ${Target.Level}>115) /call BurnIt
+    }
+/return
+
+Sub Defensive
+    /if (${Me.PctHPs}<90 && ${Cast.Ready[Blood Drinker's Coating]}) /useitem "Blood Drinker's Coating"
+    /if (${Me.AltAbilityReady[Tumble]} && (${Me.PctAggro}>98 || ${Me.PctHPs}<=75)) {
+        /alt act 673
+        /delay ${DelayTime}
+        /return
+    }
+    /if (${Me.AltAbilityReady[Assassin's Premonition]} && ${Me.PctHPs}<60) {
+        /alt act 1134
+        /delay ${DelayTime}
+        /return
+    }
+    /if (${Me.AltAbilityReady[Armor of Experience]} && ${Me.PctHPs}<=25) {
+        /alt act 2000
+        /delay ${DelayTime}
+        /return
+    }
+    /if (${Me.PctEndurance}>2 && ${Me.AltAbilityReady[Escape]} && ${Me.PctAggro}>60) {
+        /alt act 102
+        /delay ${DelayTime}
+        /return
+    }
+    /if (!${Me.Song[Grace of Unity].ID} && !${Me.Song[Blessing of Unity].ID}) {
+        /if (${Cast.Ready[Unified Phoenix Feather]}) {
+            /useitem "Unified Phoenix Feather"
+            /delay 1s
+            /return
+        }
+        /if (${Cast.Ready[Miniature Horn of Unity]}) {
+            /useitem "Miniature Horn of Unity"
+            /delay 1s
+            /return
+        }
+    }
+/return
+
+Sub DpsSkills
+    /if (${Me.PctEndurance}>1) {
+        /if (${Me.CombatAbilityReady[${BigStun}]} && ${Target.Level}<=125 && !${Target.Stunned}) /doability ${BigStun}
+        /if (${Cast.Ready[${Epic}]} && !${Me.Moving}) /useitem "${Epic}"
+        /if (${Me.CombatAbilityReady[${Pinpoint}]} && !${Target.Buff[${Pinpoint}].ID}) /doability ${Pinpoint}
+        /if (${Me.CombatAbilityReady[${Reciprocal}]}) /doability ${Reciprocal}
+        /if (${Me.CombatAbilityReady[${Blade}]}) /doability ${Blade}
+        /if (${Me.CombatAbilityReady[${Phantom}]}) /doability ${Phantom}
+        /if (${Me.CombatAbilityReady[${UnsusMark}]} && !${Target.Buff[${UnsusBuff}].ID}) /doability ${UnsusMark}
+        /if (${Me.CombatAbilityReady[${Mayhem}]} && !${Me.Song[Blackguard's Synergy V].ID}) /doability ${Mayhem}
+        /if (${Me.CombatAbilityReady[${QueserisDagger}]}) /doability ${QueserisDagger}
+        /if (${Me.CombatAbilityReady[${InvidiousPuncture}]}) /doability ${InvidiousPuncture}
+        /if (${Me.AbilityReady[Intimidation]}) /doability "Intimidation"
+        /if (${Me.CombatAbilityReady[${Trickery}]}) /doability ${Trickery}
+        /if (${Me.CombatAbilityReady[${VeiledBlade}]}) /doability ${VeiledBlade}
+        /if (${Me.CombatAbilityReady[${Carve}]}) /doability ${Carve}
+        /if (${Me.CombatAbilityReady[${JugularHew}]}) /doability ${JugularHew}
+        /if (${Me.AltAbilityReady[Focused Rake's Rampage]} || ${Me.AltAbilityReady[Rake's Rampage]}) {
+            /declare i int local
+            /declare NearbyTargets int local 0
+            /for i 1 to ${Me.XTarget}
+                /if (${Me.XTarget[${i}].ID} && ${Me.XTarget[${i}].Distance}<=40) /varcalc NearbyTargets ${NearbyTargets}+1
+            /next i
+            /if (${UseAE} && ${Me.AltAbilityReady[Rake's Rampage]} && ${NearbyTargets}>=2) {
+                /alt act 1505
+                /delay ${DelayTime}
+                /return
+            }
+            /if (${Me.AltAbilityReady[Focused Rake's Rampage]}) {
+                /alt act 378
+                /delay ${DelayTime}
+                /return
+            }
+        }
+    }
+    /if (${Me.AltAbilityReady[Rogue's Fury]}) {
+        /alt act 3514
+        /delay ${DelayTime}
+        /return
+    }
+    /if (${Me.AltAbilityReady[Shadow's Flanking]}) {
+        /alt act 1506
+        /delay ${DelayTime}
+        /return
+    }
+    /if (${Me.AltAbilityReady[Spire of the Rake]}) {
+        /alt act 1410
+        /delay ${DelayTime}
+        /return
+    }
+    /if (${Me.AltAbilityReady[Intensity of the Resolute]} && ${Target.Named} && ${Target.PctHPs}>40) {
+        /alt act 487
+        /delay ${DelayTime}
+        /return
+    }
+    /if (${Me.AltAbilityReady[Twisted Shank]} && ((${Target.Named} && ${Target.PctHPs}>20) || (!${Target.Named} && ${Target.PctHPs}>85))) {
+        /alt act 670
+        /delay ${DelayTime}
+        /return
+    }
+    /if (${Cast.Ready[${BPClick}]} && !${Me.Moving}) /useitem "${BPClick}"
+/return
+
+Sub BurnIt
+    /if (${Target.Named} && ${Me.CombatAbilityReady[${Covariance}]} && !${Target.Buff[${CovBuff}].ID}) /doability ${Covariance}
+    /if (${Me.AAPoints}>=200 && ${Me.AltAbilityReady[Mythic Glyph of Ultimate Power V]}) {
+        /alt activate 5304
+        /delay 1s
+        /alt buy 5304
+    }
+/return
+
+Sub ActiveDisc
+    /if (!${Me.ActiveDisc.ID} && ${Me.PctEndurance}>1) {
+        /if (${Me.CombatAbilityReady[${TwistedChance}]}) /doability ${TwistedChance}
+        /if (${Me.CombatAbilityReady[${Stabbing}]}) /doability ${Stabbing}
+        /if (${Me.CombatAbilityReady[${Reckless}]}) /doability ${Reckless}
+        /if (${Me.CombatAbilityReady[${Knifeplay}]}) /doability ${Knifeplay}
+        /if (${Me.CombatAbilityReady[${Executioner}]}) /doability ${Executioner}
+        /if (${Me.CombatAbilityReady[${Toxin}]}) /doability ${Toxin}
+        /if (${Me.CombatAbilityReady[${Covenant}]}) /doability ${Covenant}
+    }
+/return
+
+Sub OutOfCombat
+    /attack off
+    /if (${Me.Inventory[powersource].Power}>0 && ${Math.Calc[${Me.Inventory[powersource].Power}*100/2012304]}<1 && !${Defined[SentPowerWarning]}) {
+        /declare SentPowerWarning bool outer TRUE
+        /tell ${Group.MainTank.Name} My powersource is done, I need a new one.
+    }
+    /if (!${Me.Invis} && !${Me.Sneaking}) {
+        /if (${FindItemCount[${PoisonItem}]}<20 && ${Cast.Ready[${LegClick}]} && !${Me.Moving}) {
+            /useitem "${LegClick}"
+            /delay 2s ${Cursor.ID}
+            /autoinv
+            /return
+        }
+        /if (!${Me.Buff[${PoisonBuff}].ID} && ${FindItemCount[${PoisonItem}]}>0 && ${Cast.Ready[${PoisonItem}]}) /useitem "${PoisonItem}"
+        /if (!${Me.Buff[${BaneBuff}].ID} && ${FindItemCount[${PoisonBane}]}>0 && ${Cast.Ready[${PoisonBane}]}) /useitem "${PoisonBane}"
+        /if (!${Me.Buff[Familiar: Striped Badger].ID} && ${Cast.Ready[Striped Badger Whistle]} && !${Me.Moving}) /useitem "Striped Badger Whistle"
+    }
+    /if (${Me.Buff[Summon Familiar: Striped Badger].ID}) /removebuff "Summon Familiar: Striped Badger"
+    /if (!${Me.Combat} && !${Me.Sitting} && ${Me.AbilityReady[Forage]}) /doability "Forage"
+    /call Return
+    /call MedUp
+/return
+
+Sub Checks
+    /while (${Window[CastingWindow].Open}) {
+        /delay 1
+    }
+    /if (${Me.Song[Lesser Curse of Subjugation I].ID} || ${Me.Song[Lesser Curse of Subjugation II].ID} || ${Me.Song[Lesser Curse of Subjugation III].ID} || ${Me.Song[Curse of Subjugation I].ID} || ${Me.Song[Curse of Subjugation II].ID} || ${Me.Song[Curse of Subjugation III].ID} || ${Me.Song[Ultimate Curse of Subjugation I].ID} || ${Me.Song[Ultimate Curse of Subjugation II].ID} || ${Me.Song[Ultimate Curse of Subjugation III].ID}) {
+        /if (!${Me.Song[Aureate's Bane I].ID} && ${Me.AltAbilityReady[15074]}) {
+            /echo Detected a Curse of Subjugation debuff - Using Aureate's Bane
+            /alt act 15074
+        }
+    }
+    /if (${Cursor.ID}) /autoinv
+    /if (!${Me.Invis} && !${Me.Sneaking}) {
+        /if (!${Me.Buff[Illusion Benefit Greater Jann].ID} && ${FindItem[Jann's Veil].Timer}==0) /useitem "Jann's Veil"
+        /if (${Debuff.Count}>0) {
+            /if (${Me.AltAbilityReady[Purge Poison]}) {
+                /alt activate 107
+                /delay ${DelayTime}
+                /return
+            }
+            /if (${Cast.Ready[Cleansing Rod]}) {
+                /useitem "Cleansing Rod"
+                /delay ${DelayTime}
+                /return
+            }
+        }
+        /if (!${Me.Buff[${CharmRune}].ID} && ${Cast.Ready[${CharmName}]}) /useitem "${CharmName}"
+        /if (${Me.PctEndurance}<21 && ${Me.CombatAbilityReady[${Breather}]} && !${Me.Song[${Breather}].Duration} && ${Zone.ID}!=210 && ${Zone.ID}!=211) /doability ${Breather}
+        /if (${Me.CombatAbilityReady[${Thief}]} && (!${Me.Song[${Thief}].ID} || ${Me.Song[${Thief}].Duration}<10)) /doability ${Thief}
+        /if (${Me.CombatAbilityReady[${CondReflex}]} && (!${Me.Buff[Conditioned Reflexes Effect].ID} || ${Me.Buff[Conditioned Reflexes Effect].Duration}<10)) /doability ${CondReflex}
+    }
+    /if (${SpawnCount[corpse radius 200]}>0 && ${Zone.ID}!=210 && ${Zone.ID}!=211) {
+        /echo Corpses detected within 200 feet. Hiding corpses...
+        /hidec all
+    }
+    /if (${Window[ConfirmationDialogBox].Open}) /nomodkey /notify ConfirmationDialogBox Yes_Button leftmouseup
+    /if (${Target.ID} && ${Target.Type.Equal[Corpse]}) /target clear
+    /if (${Window[MMGW_ManageWnd].Child[MMGW_SuspendButton].Enabled} && ${Mercenary.State.Equal[DEAD]}) /notify MMGW_ManageWnd MMGW_SuspendButton LeftMouseUp
+    /if (${Group.Leader.Name.Equal[${Me.Name}]} && ${Window[AdvancedLootWnd].Open} && !${Me.XTarget[1].ID}) {
+        /declare i int local
+        /for i 1 to 6
+            /advloot shared set ${Looters[${i}]}
+            /delay 5
+        /next i
+        /advloot shared setallto Leave
+        /hidec all
+    }
+/return
+
+Sub Return
+    /if (${Group.MainTank.ID} && !${Group.MainTank.Dead}) {
+        /while (${Math.Distance[${Me.X},${Me.Y},${Me.Z}:${Group.MainTank.X},${Group.MainTank.Y},${Group.MainTank.Z}]}>10) {
+            /nav loc ${Group.MainTank.Y} ${Group.MainTank.X} ${Group.MainTank.Z}
+            /delay 1
+        }
+    } else {
+        /echo No valid Main Tank available, skipping return.
+    }
+/return
+
+Sub MedUp
+    /if (${Me.PctEndurance}<95 && !${Me.Casting.ID} && !${Me.Sitting} && !${Me.Moving}) /sit
+/return
